@@ -410,13 +410,20 @@ macro_rules! impl_bits {
 
             impl ParseHex for $u {
                 fn parse_hex(input: &str) -> Result<Self, ParseError> {
+                    // `from_str_radix` also accepts a leading `+`, which isn't a hex digit
+                    if !input.bytes().all(|b| b.is_ascii_hexdigit()) {
+                        return Err(ParseError::invalid_hex_flag(input));
+                    }
+
                     <$u>::from_str_radix(input, 16).map_err(|_| ParseError::invalid_hex_flag(input))
                 }
             }
 
             impl ParseHex for $i {
                 fn parse_hex(input: &str) -> Result<Self, ParseError> {
-                    <$i>::from_str_radix(input, 16).map_err(|_| ParseError::invalid_hex_flag(input))
+                    // Signed bits are written as the hex of their two's complement
+                    // representation, so they're read back through the unsigned type
+                    <$u as ParseHex>::parse_hex(input).map(|bits| bits as $i)
                 }
             }
 

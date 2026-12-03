@@ -330,3 +330,36 @@ mod to_writer_strict {
         s
     }
 }
+
+#[test]
+fn roundtrip_signed_bits() {
+    bitflags! {
+        #[derive(Debug, PartialEq, Eq, Clone, Copy)]
+        struct SignedFlags: i8 {
+            const A = 1;
+            const B = 1 << 1;
+        }
+    }
+
+    let mut s = String::new();
+
+    for bits in i8::MIN..=i8::MAX {
+        let f = SignedFlags::from_bits_retain(bits);
+
+        s.clear();
+        to_writer(&f, &mut s).unwrap();
+
+        assert_eq!(f, from_str::<SignedFlags>(&s).unwrap(), "{}", s);
+    }
+
+    assert_eq!(-1, from_str::<SignedFlags>("0xff").unwrap().bits());
+    assert_eq!(i8::MIN, from_str::<SignedFlags>("0x80").unwrap().bits());
+}
+
+#[test]
+fn parse_hex_rejects_sign() {
+    assert!(from_str::<TestFlags>("0x+1").is_err());
+    assert!(from_str::<TestFlags>("0x-1").is_err());
+    assert!(from_str::<TestFlags>("0x+").is_err());
+    assert!(from_str::<TestFlags>("0x1ff").is_err());
+}
