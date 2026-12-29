@@ -375,3 +375,30 @@ fn parse_hex_sign() {
     assert!(from_str::<TestFlags>("0x1ff").is_err());
     assert!(from_str::<SignedFlags>("0x1ff").is_err());
 }
+
+#[test]
+fn parse_flag_name_that_looks_like_hex() {
+    bitflags! {
+        #[derive(Debug, PartialEq, Eq, Clone, Copy)]
+        struct HexNamedFlags: u8 {
+            #[bitflags(flag_name = "0x1")]
+            const A = 0b00000010;
+            const B = 0b00000001;
+        }
+    }
+
+    // Formatting writes the flag name literally, so parsing it back must
+    // select the named flag rather than interpreting it as hex bits `1`.
+    let mut s = String::new();
+    to_writer(&HexNamedFlags::A, &mut s).unwrap();
+    assert_eq!("0x1", s);
+    assert_eq!(HexNamedFlags::A, from_str::<HexNamedFlags>(&s).unwrap());
+    assert_eq!(
+        HexNamedFlags::A,
+        from_str_strict::<HexNamedFlags>(&s).unwrap()
+    );
+
+    // Tokens that don't match a flag name are still parsed as hex.
+    assert_eq!(0b10, from_str::<HexNamedFlags>("0x2").unwrap().bits());
+    assert!(from_str_strict::<HexNamedFlags>("0x2").is_err());
+}

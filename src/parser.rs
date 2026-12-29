@@ -115,19 +115,20 @@ where
             return Err(ParseError::empty_flag());
         }
 
-        // If the flag starts with `0x` then it's a hex number
-        // Parse it directly to the underlying bits type
-        let parsed_flag = if let Some(flag) = flag.strip_prefix("0x") {
-            let bits =
-                <B::Bits>::parse_hex(flag).map_err(|_| ParseError::invalid_hex_flag(flag))?;
+        // A token that matches a defined flag name is always that flag,
+        // even if the name happens to look like a hex number (for example a
+        // flag renamed to `0x1`): formatting writes names literally, so this
+        // keeps formatting and parsing round-tripping.
+        // Otherwise, if the flag starts with `0x` then it's a hex number,
+        // parsed directly to the underlying bits type.
+        let parsed_flag = if let Some(named) = B::from_name(flag) {
+            named
+        } else if let Some(hex) = flag.strip_prefix("0x") {
+            let bits = <B::Bits>::parse_hex(hex).map_err(|_| ParseError::invalid_hex_flag(hex))?;
 
             B::from_bits_retain(bits)
-        }
-        // Otherwise the flag is a name
-        // The generated flags type will determine whether
-        // or not it's a valid identifier
-        else {
-            B::from_name(flag).ok_or_else(|| ParseError::invalid_named_flag(flag))?
+        } else {
+            return Err(ParseError::invalid_named_flag(flag));
         };
 
         parsed_flags.insert(parsed_flag);
@@ -205,13 +206,17 @@ pub fn from_str_strict<B: Flags>(input: &str) -> Result<B, ParseError> {
             return Err(ParseError::empty_flag());
         }
 
-        // If the flag starts with `0x` then it's a hex number
-        // These aren't supported in the strict parser
-        if flag.starts_with("0x") {
-            return Err(ParseError::invalid_hex_flag("unsupported hex flag value"));
-        }
-
-        let parsed_flag = B::from_name(flag).ok_or_else(|| ParseError::invalid_named_flag(flag))?;
+        // A token that matches a defined flag name is always that flag,
+        // even if the name happens to look like a hex number.
+        // Otherwise, if the flag starts with `0x` then it's a hex number,
+        // which isn't supported in the strict parser.
+        let parsed_flag = match B::from_name(flag) {
+            Some(named) => named,
+            None if flag.starts_with("0x") => {
+                return Err(ParseError::invalid_hex_flag("unsupported hex flag value"));
+            }
+            None => return Err(ParseError::invalid_named_flag(flag)),
+        };
 
         parsed_flags.insert(parsed_flag);
     }

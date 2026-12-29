@@ -152,6 +152,10 @@ bitflags! {
 When applied to a flag value, instead of using its identifier, like `A` as the name, it'll use the given string. This
 doesn't affect the identifier of the constant itself, just the name recognized when parsing and formatting.
 
+Names are written literally when formatting, and a token that exactly matches a flag name is parsed as that flag even
+if it looks like a hex number (such as `0x1`). Names containing `|` or leading/trailing whitespace can't round-trip
+through the text format, since `|` separates flags and whitespace around each flag is ignored, so avoid those forms.
+
 ## Working with flags values
 
 Use generated constants and standard bitwise operators to interact with flags values:
