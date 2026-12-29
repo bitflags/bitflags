@@ -38,11 +38,14 @@ error[E0015]: cannot call non-const operator in constants
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:42:1
     |
  42 | impl BitOr for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitOr` is not yet supported as const on stable Rust
     = note: calls in constants are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags_consts` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -57,11 +60,14 @@ error[E0015]: cannot call non-const operator in constants
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:64:1
     |
  64 | impl BitOrAssign for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitOrAssign` is not yet supported as const on stable Rust
     = note: calls in constants are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -76,11 +82,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:26:23
     |
  26 | #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
     |                       ^^^^^^^^^
+   --> $RUST/core/src/cmp.rs
+    |
+    = note: trait `PartialEq` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
 
 error[E0015]: cannot call non-const operator in constant functions
@@ -94,11 +103,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:34:1
     |
  34 | impl BitAnd for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitAnd` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -113,11 +125,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:26:23
     |
  26 | #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
     |                       ^^^^^^^^^
+   --> $RUST/core/src/cmp.rs
+    |
+    = note: trait `PartialEq` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
 
 error[E0015]: cannot call non-const operator in constant functions
@@ -131,11 +146,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:42:1
     |
  42 | impl BitOr for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitOr` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -150,11 +168,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:26:23
     |
  26 | #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
     |                       ^^^^^^^^^
+   --> $RUST/core/src/cmp.rs
+    |
+    = note: trait `PartialEq` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
 
 error[E0015]: cannot call non-const operator in constant functions
@@ -168,11 +189,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:34:1
     |
  34 | impl BitAnd for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitAnd` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -187,11 +211,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:26:23
     |
  26 | #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
     |                       ^^^^^^^^^
+   --> $RUST/core/src/cmp.rs
+    |
+    = note: trait `PartialEq` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
 
 error[E0015]: cannot call non-const operator in constant functions
@@ -205,11 +232,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:34:1
     |
  34 | impl BitAnd for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitAnd` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -224,11 +254,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:26:23
     |
  26 | #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
     |                       ^^^^^^^^^
+   --> $RUST/core/src/cmp.rs
+    |
+    = note: trait `PartialEq` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
 
 error[E0015]: cannot call non-const operator in constant functions
@@ -242,11 +275,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:34:1
     |
  34 | impl BitAnd for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitAnd` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -261,11 +297,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:42:1
     |
  42 | impl BitOr for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitOr` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -280,11 +319,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:76:1
     |
  76 | impl Not for MyInt {
     | ^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `Not` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -299,11 +341,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:34:1
     |
  34 | impl BitAnd for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitAnd` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -318,11 +363,14 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:50:1
     |
  50 | impl BitXor for MyInt {
     | ^^^^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `BitXor` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
 
@@ -337,10 +385,13 @@ error[E0015]: cannot call non-const operator in constant functions
 138 | | }
     | |_^
     |
-note: impl defined here, but it is not `const`
+note: impl defined here, but it is not `const` which is not yet supported on stable Rust
    --> tests/compile-fail/bitflags_custom_bits.rs:76:1
     |
  76 | impl Not for MyInt {
     | ^^^^^^^^^^^^^^^^^^
+   --> $RUST/core/src/ops/bit.rs
+    |
+    = note: trait `Not` is not yet supported as const on stable Rust
     = note: calls in constant functions are limited to constant functions, tuple structs and tuple variants
     = note: this error originates in the macro `$crate::__impl_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
