@@ -192,6 +192,10 @@ macro_rules! __impl_public_bitflags {
                 }
 
                 fn from_name(name) {
+                    if name.is_empty() {
+                        return $crate::__private::core::option::Option::None;
+                    }
+
                     mod __bitflags_flag_names {
                         #[allow(unused_imports)]
                         use super::*;
@@ -221,7 +225,6 @@ macro_rules! __impl_public_bitflags {
                         });
                     )*
 
-                    let _ = name;
                     $crate::__private::core::option::Option::None
                 }
 

@@ -22,6 +22,19 @@ fn cases() {
     case(None, "", TestExternal::from_name);
 }
 
+#[test]
+fn empty_renamed_flag() {
+    crate::bitflags! {
+        struct Renamed: u8 {
+            #[bitflags(flag_name = "")]
+            const HIDDEN = 1;
+        }
+    }
+
+    assert!(Renamed::HIDDEN.iter_names().next().is_none());
+    case(None, "", Renamed::from_name);
+}
+
 #[track_caller]
 fn case<T: Flags>(expected: Option<T::Bits>, input: &str, inherent: impl FnOnce(&str) -> Option<T>)
 where
