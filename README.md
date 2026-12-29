@@ -28,7 +28,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-bitflags = "2.13.2"
+bitflags = "2.13.3"
 ```
 
 and this to your source code:
