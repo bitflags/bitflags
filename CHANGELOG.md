@@ -1,3 +1,16 @@
+# 2.13.3
+
+## What's Changed
+* cargo: remove deprecated package authors field by @xtqqczze in https://github.com/bitflags/bitflags/pull/498
+* Fix repeated input evaluation in bitflags_match! by @christophacham in https://github.com/bitflags/bitflags/pull/499
+* Update compiler messages for current beta by @KodrAus in https://github.com/bitflags/bitflags/pull/501
+* Update CI workflow and Rust toolchain setup by @orielhaim in https://github.com/bitflags/bitflags/pull/500
+* Fix up compile error messages by @KodrAus in https://github.com/bitflags/bitflags/pull/504
+* Reject empty names in generated flag lookups by @AmanBoronbaev in https://github.com/bitflags/bitflags/pull/502
+* Fix hex parsing for signed bits types and reject signs by @amalsaidov in https://github.com/bitflags/bitflags/pull/503
+
+**Full Changelog**: https://github.com/bitflags/bitflags/compare/2.13.2...2.13.3
+
 # 2.13.2
 
 ## What's Changed
