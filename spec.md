@@ -494,7 +494,7 @@ Format and parse a flags value as text using the following grammar:
 - _Flags:_ (_Whitespace_ _Flag_ _Whitespace_)`|`*
 - _Flag:_ _Name_ | _Hex Number_
 - _Name:_ The name of any defined flag
-- _Hex Number_: `0x`([0-9a-fA-F])*
+- _Hex Number_: `0x`(`+`|`-`)?([0-9a-fA-F])*
 - _Whitespace_: (\s)*
 
 Flags values can be formatted as _Flags_ by iterating over them, formatting each yielded flags value as a _Flag_. Any yielded flags value that sets exactly the bits of a defined flag with a name should be formatted as a _Name_. Otherwise it must be formatted as a _Hex Number_.

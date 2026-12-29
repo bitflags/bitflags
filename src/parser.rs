@@ -6,7 +6,7 @@ Format and parse a flags value as text using the following grammar:
 - _Flags:_ (_Whitespace_ _Flag_ _Whitespace_)`|`*
 - _Flag:_ _Name_ | _Hex Number_
 - _Name:_ The name of any defined flag
-- _Hex Number_: `0x`([0-9a-fA-F])*
+- _Hex Number_: `0x`(`+`|`-`)?([0-9a-fA-F])*
 - _Whitespace_: (\s)*
 
 As an example, this is how `Flags::A | Flags::B | 0x0c` can be represented as text:

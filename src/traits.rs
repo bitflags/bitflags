@@ -416,7 +416,12 @@ macro_rules! impl_bits {
 
             impl ParseHex for $i {
                 fn parse_hex(input: &str) -> Result<Self, ParseError> {
-                    <$i>::from_str_radix(input, 16).map_err(|_| ParseError::invalid_hex_flag(input))
+                    // Signed bits are written as the hex of their two's complement
+                    // representation, so they're read back through the unsigned type
+                    <$u>::from_str_radix(input, 16)
+                        .map(|bits| bits as $i)
+                        .or_else(|_| <$i>::from_str_radix(input, 16))
+                        .map_err(|_| ParseError::invalid_hex_flag(input))
                 }
             }
 
