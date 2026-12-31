@@ -327,7 +327,7 @@ macro_rules! __impl_public_bitflags_iter {
             }
         }
 
-        $(#[$outer:meta])*
+        $(#[$outer])*
         impl $crate::__private::core::iter::IntoIterator for $BitFlags {
             type Item = $PublicBitFlags;
             type IntoIter = $crate::iter::Iter<$PublicBitFlags>;
