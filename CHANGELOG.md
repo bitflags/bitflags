@@ -1,3 +1,11 @@
+# 2.13.4
+
+## What's Changed
+* fix: expand iterator outer attributes without a stray :meta by @JayChauhan2 in https://github.com/bitflags/bitflags/pull/511
+* fix(arbitrary): mask unknown bits instead of failing generation by @baimocn in https://github.com/bitflags/bitflags/pull/509
+
+**Full Changelog**: https://github.com/bitflags/bitflags/compare/2.13.3...2.13.4
+
 # 2.13.3
 
 ## What's Changed
