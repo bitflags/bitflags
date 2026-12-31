@@ -17,7 +17,7 @@ Add `bitflags` to your `Cargo.toml`:
 
 ```toml
 [dependencies.bitflags]
-version = "2.13.3"
+version = "2.13.4"
 ```
 
 ## Crate features
