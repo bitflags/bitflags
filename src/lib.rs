@@ -152,6 +152,12 @@ bitflags! {
 When applied to a flag value, instead of using its identifier, like `A` as the name, it'll use the given string. This
 doesn't affect the identifier of the constant itself, just the name recognized when parsing and formatting.
 
+Flag names should be plain identifiers. The text format reserves some forms, so names that use them won't round-trip
+through formatting and parsing: a name starting with `0x` is parsed as a hexadecimal number rather than looked up as a
+name, a name containing `|` is split into separate flags, and leading or trailing whitespace is trimmed when parsing.
+Formatting writes the name as-is, so such a flag can format to text that parses back to different bits, or fails to
+parse at all. [`Flags::from_name`] still matches the exact name string.
+
 ## Working with flags values
 
 Use generated constants and standard bitwise operators to interact with flags values:
